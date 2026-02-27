@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luya Café — Cafetería Artesanal en Nueva Santa María, CDMX</title>
+  <meta name="description" content="Luya Café: cafetería con ambiente cálido en Clavelinas 208, Col. Nueva Santa María, Azcapotzalco. Waffles, croissants, hamburguesas, frappes y más. ☕🐻">
+  <meta name="keywords" content="Luya Café, cafetería Azcapotzalco, Nueva Santa María, waffles CDMX, croissants, café artesanal">
+  <meta property="og:title" content="Luya Café — Cafetería Artesanal">
+  <meta property="og:description" content="Un rincón acogedor en Nueva Santa María. Waffles, croissants, hamburguesas y bebidas artesanales.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --warm-cream: #FDF6EC;
+      --coffee-dark: #3C2415;
+      --coffee-medium: #6B4226;
+      --coffee-light: #A67B5B;
+      --accent-coral: #E8734A;
+      --accent-pink: #F4A6A0;
+      --sage-green: #8BA888;
+      --text-dark: #2D1B0E;
+      --text-light: #F5EDE3;
+      --card-bg: #FFFAF3;
+      --shadow: 0 4px 20px rgba(60,36,21,0.1);
+      --shadow-hover: 0 8px 30px rgba(60,36,21,0.18);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--warm-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    /* NAVBAR */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(253,246,236,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(167,123,91,0.15);
+      padding: 0.8rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: all 0.3s;
+    }
+    nav.scrolled { box-shadow: var(--shadow); }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--coffee-dark);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent-coral); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--coffee-medium);
+      font-weight: 500; font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent-coral); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+    .nav-toggle span {
+      display: block; width: 24px; height: 2px;
+      background: var(--coffee-dark); margin: 5px 0;
+      transition: all 0.3s;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, var(--coffee-dark) 0%, var(--coffee-medium) 50%, var(--coffee-light) 100%);
+      color: var(--text-light);
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-emoji { font-size: 4rem; margin-bottom: 1rem; animation: float 3s ease-in-out infinite; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .hero h1 { font-size: 3.5rem; margin-bottom: 0.5rem; line-height: 1.1; }
+    .hero h1 span { color: var(--accent-coral); }
+    .hero-tagline {
+      font-size: 1.25rem; font-weight: 300;
+      opacity: 0.9; margin-bottom: 0.5rem;
+    }
+    .hero-address {
+      font-size: 0.95rem; opacity: 0.7; margin-bottom: 2rem;
+    }
+    .hero-cta {
+      display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    }
+    .btn {
+      display: inline-block; padding: 0.85rem 2rem;
+      border-radius: 50px; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: all 0.3s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--accent-coral); color: white;
+    }
+    .btn-primary:hover { background: #d4612f; transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .btn-outline {
+      background: transparent; color: white;
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .section-title {
+      text-align: center; margin-bottom: 3rem;
+    }
+    .section-title h2 { font-size: 2.5rem; color: var(--coffee-dark); margin-bottom: 0.5rem; }
+    .section-title p { color: var(--coffee-light); font-size: 1.1rem; }
+
+    /* ABOUT */
+    .about { background: white; }
+    .about-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      align-items: center;
+    }
+    .about-image {
+      background: linear-gradient(135deg, var(--coffee-light), var(--sage-green));
+      border-radius: 20px; height: 350px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+    }
+    .about-text h3 { font-size: 1.8rem; color: var(--coffee-dark); margin-bottom: 1rem; }
+    .about-text p { color: var(--coffee-medium); margin-bottom: 1rem; }
+    .about-features {
+      display: flex; gap: 1.5rem; margin-top: 1.5rem; flex-wrap: wrap;
+    }
+    .about-feature {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.9rem; color: var(--coffee-medium);
+    }
+    .about-feature span { font-size: 1.3rem; }
+
+    /* MENU */
+    .menu { background: var(--warm-cream); }
+    .menu-categories {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .menu-card {
+      background: var(--card-bg); border-radius: 16px;
+      padding: 2rem; box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .menu-card-header {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .menu-card-icon { font-size: 2rem; }
+    .menu-card-header h3 { font-size: 1.3rem; color: var(--coffee-dark); }
+    .menu-item {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed rgba(167,123,91,0.2);
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item-name { font-weight: 500; color: var(--text-dark); font-size: 0.95rem; }
+    .menu-item-desc { font-size: 0.8rem; color: var(--coffee-light); margin-top: 0.15rem; }
+    .menu-item-price { font-weight: 600; color: var(--accent-coral); white-space: nowrap; margin-left: 1rem; }
+
+    /* SPECIALS */
+    .specials { background: white; }
+    .specials-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .special-card {
+      background: linear-gradient(135deg, var(--card-bg), white);
+      border-radius: 16px; padding: 2rem; text-align: center;
+      box-shadow: var(--shadow); transition: transform 0.3s;
+      border: 1px solid rgba(167,123,91,0.1);
+    }
+    .special-card:hover { transform: translateY(-4px); }
+    .special-card .emoji { font-size: 3rem; margin-bottom: 1rem; }
+    .special-card h3 { font-size: 1.2rem; color: var(--coffee-dark); margin-bottom: 0.5rem; }
+    .special-card p { font-size: 0.9rem; color: var(--coffee-medium); }
+    .special-card .price {
+      display: inline-block; margin-top: 0.75rem;
+      background: var(--accent-coral); color: white;
+      padding: 0.3rem 1rem; border-radius: 20px;
+      font-weight: 600; font-size: 0.95rem;
+    }
+
+    /* LOCATION */
+    .location { background: var(--coffee-dark); color: var(--text-light); }
+    .location .section-title h2 { color: var(--text-light); }
+    .location .section-title p { color: var(--coffee-light); }
+    .location-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      align-items: center;
+    }
+    .location-info h3 { font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--accent-pink); }
+    .location-detail {
+      display: flex; gap: 1rem; margin-bottom: 1.25rem;
+      align-items: flex-start;
+    }
+    .location-detail .icon { font-size: 1.5rem; flex-shrink: 0; }
+    .location-detail .text { opacity: 0.9; }
+    .location-detail .label { font-weight: 600; display: block; margin-bottom: 0.15rem; }
+    .map-placeholder {
+      border-radius: 16px; overflow: hidden;
+      height: 350px; background: var(--coffee-medium);
+    }
+    .map-placeholder iframe { width: 100%; height: 100%; border: 0; }
+
+    /* ORDER CTA */
+    .order-cta {
+      background: linear-gradient(135deg, var(--accent-coral), #c44a25);
+      color: white; text-align: center;
+      padding: 4rem 2rem;
+    }
+    .order-cta h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+    .order-cta p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 2rem; max-width: 500px; margin-inline: auto; }
+    .order-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: white; color: var(--accent-coral);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-weight: 600; text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+    /* FOOTER */
+    footer {
+      background: var(--text-dark); color: var(--coffee-light);
+      text-align: center; padding: 2rem;
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent-pink); text-decoration: none; }
+    .social-links { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1rem; }
+    .social-links a {
+      font-size: 1.5rem; color: var(--coffee-light);
+      transition: color 0.3s; text-decoration: none;
+    }
+    .social-links a:hover { color: var(--accent-coral); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .about-grid, .location-grid { grid-template-columns: 1fr; }
+      .about-image { height: 250px; }
+      .nav-links { 
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--warm-cream); flex-direction: column;
+        padding: 1.5rem 2rem; gap: 1rem;
+        box-shadow: var(--shadow);
+      }
+      .nav-links.active { display: flex; }
+      .nav-toggle { display: block; }
+      section { padding: 3.5rem 1.5rem; }
+      .menu-categories { grid-template-columns: 1fr; }
+    }
+
+    /* ANIMATIONS */
+    .fade-in {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Luya <span>Café</span></a>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#especiales">Especiales</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+      <li><a href="#pedir" class="btn btn-primary" style="padding:0.5rem 1.2rem; font-size:0.85rem;">¡Pide Ahora!</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-emoji">☕🐻</div>
+      <h1>Luya <span>Café</span></h1>
+      <p class="hero-tagline">Un rincón acogedor con sabores deliciosos</p>
+      <p class="hero-address">📍 Clavelinas 208, Col. Nueva Santa María, Azcapotzalco, CDMX</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary">Ver Menú</a>
+        <a href="#ubicacion" class="btn btn-outline">Cómo Llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="nosotros">
+    <div class="section-title fade-in">
+      <h2>Nuestra Historia</h2>
+      <p>Más que café, una experiencia</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-image fade-in">☕</div>
+      <div class="about-text fade-in">
+        <h3>Bienvenido a tu cafetería de barrio</h3>
+        <p>En Luya Café creemos que los mejores momentos se viven con un buen café en la mano. Somos una cafetería artesanal en el corazón de la Nueva Santa María, donde cada taza y cada platillo se preparan con cariño.</p>
+        <p>Desde nuestros waffles con combinaciones irresistibles hasta nuestros croissants recién horneados, cada visita es una experiencia diferente. Ven a conocer tu nuevo lugar favorito.</p>
+        <div class="about-features">
+          <div class="about-feature"><span>🏠</span> Ambiente cálido</div>
+          <div class="about-feature"><span>🥐</span> Hecho con amor</div>
+          <div class="about-feature"><span>🚴</span> Delivery por Rappi</div>
+          <div class="about-feature"><span>💰</span> Precios accesibles</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="section-title fade-in">
+      <h2>Nuestro Menú</h2>
+      <p>Para todos los gustos y todos los momentos</p>
+    </div>
+    <div class="menu-categories">
+
+      <!-- Croissants -->
+      <div class="menu-card fade-in">
+        <div class="menu-card-header">
+          <span class="menu-card-icon">🥐</span>
+          <h3>Croissants Salados</h3>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Pepperoni y Manchego</div>
+            <div class="menu-item-desc">Con humus de garbanzo, lechuga, jitomate y chips</div>
+          </div>
+          <span class="menu-item-price">$115</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Pechuga de Pavo y Manchego</div>
+            <div class="menu-item-desc">Con humus de garbanzo, lechuga, jitomate y chips</div>
+          </div>
+          <span class="menu-item-price">$115</span>
+        </div>
+      </div>
+
+      <!-- Hamburguesas -->
+      <div class="menu-card fade-in">
+        <div class="menu-card-header">
+          <span class="menu-card-icon">🍔</span>
+          <h3>Hamburguesas</h3>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Pollo Crispy</div>
+            <div class="menu-item-desc">Dip de chipotle, cebolla caramelizada, lechuga y chips</div>
+          </div>
+          <span class="menu-item-price">$142</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Res</div>
+            <div class="menu-item-desc">Dip de chipotle, cebolla caramelizada, lechuga y chips</div>
+          </div>
+          <span class="menu-item-price">$142</span>
+        </div>
+      </div>
+
+      <!-- Emparedados -->
+      <div class="menu-card fade-in">
+        <div class="menu-card-header">
+          <span class="menu-card-icon">🥪</span>
+          <h3>Emparedados</h3>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Pechuga de Pavo y Manchego</div>
+            <div class="menu-item-desc">Dip de chipotle, lechuga, jitomate y chips</div>
+          </div>
+          <span class="menu-item-price">$101</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Pepperoni y Manchego</div>
+            <div class="menu-item-desc">Dip de chipotle, lechuga, jitomate y chips</div>
+          </div>
+          <span class="menu-item-price">$101</span>
+        </div>
+      </div>
+
+      <!-- Waffles Salados -->
+      <div class="menu-card fade-in">
+        <div class="menu-card-header">
+          <span class="menu-card-icon">🧇</span>
+          <h3>Waffles Salados</h3>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Hawaiano</div>
+            <div class="menu-item-desc">Jamón, piña, salsa boloñesa y queso mozzarella</div>
+          </div>
+          <span class="menu-item-price">$122</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Pepperoni</div>
+            <div class="menu-item-desc">Salsa boloñesa y queso mozzarella</div>
+          </div>
+          <span class="menu-item-price">$122</span>
+        </div>
+      </div>
+
+      <!-- Waffles Dulces -->
+      <div class="menu-card fade-in">
+        <div class="menu-card-header">
+          <span class="menu-card-icon">🍫</span>
+          <h3>Waffles Dulces</h3>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Sencillo</div><div class="menu-item-desc">1 untable + 1 topping</div></div>
+          <span class="menu-item-price">$100</span>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Doble</div><div class="menu-item-desc">1 untable + 1 topping + 1 fruta</div></div>
+          <span class="menu-item-price">$115</span>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Kinder / Oreo / Conejito / Mazapán</div><div class="menu-item-desc">Combinaciones irresistibles con chocolates</div></div>
+          <span class="menu-item-price">$157</span>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Ferrero / Kit-Kat / Magnum</div><div class="menu-item-desc">Premium con paleta incluida</div></div>
+          <span class="menu-item-price">$210</span>
+        </div>
+      </div>
+
+      <!-- Bebidas -->
+      <div class="menu-card fade-in">
+        <div class="menu-card-header">
+          <span class="menu-card-icon">🥤</span>
+          <h3>Bebidas</h3>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Té 16 oz</div></div>
+          <span class="menu-item-price">$64</span>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Smoothie 16 oz</div></div>
+          <span class="menu-item-price">$83</span>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Soda Italiana 16 oz</div></div>
+          <span class="menu-item-price">$83</span>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Frappé 16 oz</div><div class="menu-item-desc">Con crema batida y chocolate</div></div>
+          <span class="menu-item-price">$96</span>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Tisana 16 oz</div></div>
+          <span class="menu-item-price">$102</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SPECIALS -->
+  <section class="specials" id="especiales">
+    <div class="section-title fade-in">
+      <h2>Nuestros Consentidos</h2>
+      <p>Los favoritos de nuestros clientes</p>
+    </div>
+    <div class="specials-grid">
+      <div class="special-card fade-in">
+        <div class="emoji">🍰</div>
+        <h3>Pay de Limón</h3>
+        <p>Cremoso con base de galleta dorada y merengue tostado</p>
+        <span class="price">$85</span>
+      </div>
+      <div class="special-card fade-in">
+        <div class="emoji">🫐</div>
+        <h3>Cheesecake de Zarzamora</h3>
+        <p>Base crujiente y coulis artesanal de zarzamora</p>
+        <span class="price">$85</span>
+      </div>
+      <div class="special-card fade-in">
+        <div class="emoji">🍫</div>
+        <h3>Cheesecake Cajeta-Chocolate</h3>
+        <p>Cajeta artesanal, ganache de chocolate y nuez tostada</p>
+        <span class="price">$85</span>
+      </div>
+      <div class="special-card fade-in">
+        <div class="emoji">🍓</div>
+        <h3>Fresas con Crema</h3>
+        <p>Fresas frescas en capas con crema batida suave</p>
+        <span class="price">Desde $75</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location" id="ubicacion">
+    <div class="section-title fade-in">
+      <h2>Encuéntranos</h2>
+      <p>Te esperamos con los brazos abiertos</p>
+    </div>
+    <div class="location-grid">
+      <div class="location-info fade-in">
+        <h3>📍 Visítanos</h3>
+        <div class="location-detail">
+          <span class="icon">🏠</span>
+          <div class="text">
+            <span class="label">Dirección</span>
+            Clavelinas 208, Col. Nueva Santa María,<br>Azcapotzalco, CDMX
+          </div>
+        </div>
+        <div class="location-detail">
+          <span class="icon">📱</span>
+          <div class="text">
+            <span class="label">Redes Sociales</span>
+            <a href="https://www.instagram.com/luya.cafe/" target="_blank" rel="noopener" style="color:var(--accent-pink);">@luya.cafe en Instagram</a><br>
+            <a href="https://www.facebook.com/profile.php/?id=61566951633152" target="_blank" rel="noopener" style="color:var(--accent-pink);">Luya Cafe en Facebook</a>
+          </div>
+        </div>
+        <div class="location-detail">
+          <span class="icon">🛵</span>
+          <div class="text">
+            <span class="label">Delivery</span>
+            Pide por <a href="https://www.rappi.com.mx/restaurantes/1930248492-luya-cafe" target="_blank" rel="noopener" style="color:var(--accent-pink);font-weight:600;">Rappi</a> — entrega a domicilio
+          </div>
+        </div>
+      </div>
+      <div class="map-placeholder fade-in">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d940.5!2d-99.1838!3d19.4728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sClavelinas+208%2C+Nueva+Santa+Mar%C3%ADa%2C+Azcapotzalco!5e0!3m2!1ses!2smx!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER CTA -->
+  <section class="order-cta" id="pedir">
+    <h2>¿Se te antojó? 😋</h2>
+    <p>Pide para llevar o por delivery y disfruta Luya Café donde quieras</p>
+    <div class="order-buttons">
+      <a href="https://www.rappi.com.mx/restaurantes/1930248492-luya-cafe" target="_blank" rel="noopener" class="btn-white">🛵 Pedir por Rappi</a>
+      <a href="https://www.instagram.com/luya.cafe/" target="_blank" rel="noopener" class="btn-white">📸 Síguenos en Instagram</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="social-links">
+      <a href="https://www.instagram.com/luya.cafe/" target="_blank" rel="noopener" title="Instagram">📸</a>
+      <a href="https://www.facebook.com/profile.php/?id=61566951633152" target="_blank" rel="noopener" title="Facebook">👥</a>
+      <a href="https://www.rappi.com.mx/restaurantes/1930248492-luya-cafe" target="_blank" rel="noopener" title="Rappi">🛵</a>
+    </div>
+    <p>© 2026 Luya Café — Clavelinas 208, Col. Nueva Santa María, Azcapotzalco, CDMX</p>
+    <p style="margin-top:0.5rem; font-size:0.75rem; opacity:0.6;">Hecho con ☕ y ❤️</p>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.nav-links').classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
